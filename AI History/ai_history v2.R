@@ -1,10 +1,14 @@
+################################################################################
 # A history of AI through neural networks — social-media edition
-# Run with: Rscript ai_history.R   (or source("ai_history.R"))
 # Install once if needed: install.packages(c("ggplot2", "ragg", "systemfonts"))
+# Plotted by RProDigest, 5th December 2026
+################################################################################
+
 library(ggplot2)
 
 # ---- Data ---------------------------------------------------------------
-# Dates follow the supplied lecture notes. Rows are milestones, not durations.
+# Dates follow the supplied lecture notes from Yann LeCun. Rows are milestones, not durations.
+
 events <- read.delim(text = "date|theme|milestone|detail
 1940s|Foundations|Neurons as logic gates|McCulloch and Pitts show how networks of threshold units can implement logic.
 1947*|Foundations|Learning by association|Hebb proposes that co-activation strengthens the connection between neurons.
@@ -18,7 +22,7 @@ Early 2010s|Applications|Speech recognition|Gains in recognition accuracy help b
 2016|Applications|Natural language processing|Neural approaches gain wider adoption for language tasks.",
   sep = "|", quote = "", stringsAsFactors = FALSE)
 
-# ---- Styling tokens -----------------------------------------------------
+# ---- Styling -----------------------------------------------------
 # Okabe-Ito qualitative palette (colour-blind safe); shapes add a second cue.
 palette <- c(Foundations = "#0072B2", "Research shifts" = "#D55E00",
              Applications = "#009E73")
@@ -44,12 +48,14 @@ events$milestone_w <- wrap(events$milestone, 22)
 events$detail_w    <- wrap(events$detail, 28)
 
 # Era bands: contiguous blocks of the same theme
+
 eras <- do.call(rbind, lapply(split(events, events$theme), function(d)
   data.frame(theme = d$theme[1], xmin = min(d$x) - .5, xmax = max(d$x) + .5)))
 eras$mid   <- (eras$xmin + eras$xmax) / 2
 eras$label <- toupper(eras$theme)
 
 # Stack title and blurb with a constant gap, whatever their line counts
+
 lines_of <- function(x) lengths(regmatches(x, gregexpr("\n", x))) + 1
 lh_detail <- .185; lh_title <- .215; gap <- .14; pad <- .26
 events$n_det <- lines_of(events$detail_w)
@@ -62,6 +68,7 @@ below$y_ms  <- below$stem - pad
 below$y_det <- below$y_ms - below$n_ms * lh_title - gap
 
 # ---- Plot ---------------------------------------------------------------
+
 p <- ggplot() +
   # era bands and labels
   geom_rect(data = eras, aes(xmin = xmin, xmax = xmax, ymin = -3.0, ymax = 3.75,
