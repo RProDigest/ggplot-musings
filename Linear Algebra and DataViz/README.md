@@ -100,7 +100,7 @@ Palette & type   colours, fonts (with fallbacks), px → pt helper
 
 ## Source
 
-Alfredo Canziani, lecture notes *"Transformations and motivation"* and the notebook [`02-space_stretching`](https://github.com/Atcold/pytorch-Deep-Learning/blob/master/02-space_stretching.ipynb) ([Atcold/pytorch-Deep-Learning](https://github.com/Atcold/pytorch-Deep-Learning)).
+Alfredo Canziani, lecture notes [*"Transformations and motivation"*](https://atcold.github.io/NYU-DLSP20/en/week01/01-3/) and the notebook [`02-space_stretching`](https://github.com/Atcold/pytorch-Deep-Learning/blob/master/02-space_stretching.ipynb) ([Atcold/pytorch-Deep-Learning](https://github.com/Atcold/pytorch-Deep-Learning)).
 
 ---
 
