@@ -28,8 +28,11 @@ ink_mute <- "#7D8896"
 rule     <- "#232B36"
 chip_lo  <- "#161D26"   # least abstract chip fill
 
-sans <- "Inter"
-mono <- "DejaVu Sans Mono"
+# Use Inter / DejaVu Sans Mono when installed, otherwise fall back to the
+# system defaults so the script still runs on any machine.
+installed <- systemfonts::system_fonts()$family
+sans <- if ("Inter" %in% installed) "Inter" else "sans"
+mono <- if ("DejaVu Sans Mono" %in% installed) "DejaVu Sans Mono" else "mono"
 
 W <- 1600; H <- 900
 pt <- function(px) px / .pt   # ggplot text size from px (device res = 72)
@@ -147,7 +150,9 @@ p <- ggplot() +
         plot.margin = margin(0, 0, 0, 0))
 
 # ---- 5. Export (1600x900 layout, rendered at 2x) -------------------
-out <- "why_go_deep_lecun.png"
+# Saves into Plots/ whether you run it from the project folder or from Code/
+plots_dir <- if (dir.exists("Plots")) "Plots" else if (dir.exists("../Plots")) "../Plots" else "."
+out <- file.path(plots_dir, "why_go_deep_lecun.png")
 agg_png(out, width = W * 2, height = H * 2, res = 72 * 2, background = bg)
 print(p)
 invisible(dev.off())
