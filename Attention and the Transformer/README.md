@@ -11,9 +11,9 @@ An explanatory data visualisation built in R with the `tidyverse`. It summarises
 | Panel | Meaning |
 |---|---|
 | **Headline** | Attention as a key-value lookup: a query is compared with every key, and the values are mixed by those scores |
-| **Attention matrix A** | Three 8 × 8 maps, queries as rows and keys as columns, computed in R from the formulas in the notes |
-| &nbsp;&nbsp;Hard · argmax | One-hot rows: each query picks exactly one key (‖a‖₀ = 1) |
-| &nbsp;&nbsp;Soft · head 1 | Softargmax with β = 1/√d: each row spreads its weight and sums to 1 (‖a‖₁ = 1) |
+| **Attention matrix A** | Three 8 × 8 maps, keys as rows and queries as columns, so each query's weights aᵢ form one column and H = V A holds as in the notes; computed in R from the formulas in the notes |
+| &nbsp;&nbsp;Hard · argmax | One-hot columns: each query picks exactly one key (‖a‖₀ = 1) |
+| &nbsp;&nbsp;Soft · head 1 | Softargmax with β = 1/√d: each column spreads its weight and sums to 1 (‖a‖₁ = 1) |
 | &nbsp;&nbsp;Soft · head 2 | Its own W_q and W_k, so the same inputs give a different pattern |
 | **Formulas** | a = [soft](arg)max_β(Kᵀq), h = V a, H = V A, β = 1/√d |
 | **The encoder module** | x₁ … xₜ → Self-attention → Add, Norm → 1D-conv → Add, Norm → h (Enc), with the two residual bypasses. The decoder adds cross-attention: query from the target yᵢ, keys and values from h (Enc) |

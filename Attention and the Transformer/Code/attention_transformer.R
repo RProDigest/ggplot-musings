@@ -76,8 +76,8 @@ heat_cols <- ramp(c(panel_bg, "#1B4C46", accent))
 panels <- tibble(panel = levels(maps$panel)) |>
   mutate(panel = fct_inorder(panel), i = row_number(),
          xmin = map_x0 + (i - 1) * (map_size + map_gap), ymin = map_y0,
-         caption = c("one-hot rows: ‖a‖₀ = 1",
-                     "each row sums to 1: ‖a‖₁ = 1",
+         caption = c("one-hot columns: ‖a‖₀ = 1",
+                     "each column sums to 1: ‖a‖₁ = 1",
                      "own Wⁱ, Wₖ per head: new pattern"))
 panels$caption[3] <- "own W_q, W_k per head:\na different pattern"
 
@@ -86,7 +86,8 @@ tiles <- maps |>
   group_by(panel) |>
   mutate(fill = heat_cols[round(a / max(a) * 100) + 1]) |>
   ungroup() |>
-  mutate(x0 = xmin + (key - 1) * cell, y0 = ymin + (query - 1) * cell)
+  # Canziani's column convention: each query's a_i is a COLUMN of A, so H = V A
+  mutate(x0 = xmin + (query - 1) * cell, y0 = ymin + (key - 1) * cell)
 
 # ---- 2. The encoder module (boxes + residual bypasses) ------------
 enc <- tribble(
@@ -143,7 +144,7 @@ texts <- tribble(
   72,   72,  "ALFREDO CANZIANI  ·  ATTENTION & THE TRANSFORMER",  14,    mono,    "plain", accent,   0,      1,      1,
   72,   104, "Attention is a\nsoft lookup:\nask every key.",           52,    sans,    "bold",  ink,      0,      1,      1.02,
   72,   296, sub_txt,                                                   17,    sans,    "plain", ink_soft, 0,      1,      1.45,
-  640,  72,  "ATTENTION MATRIX A  ·  8 QUERIES (ROWS) × 8 KEYS (COLUMNS)", 13, mono, "plain", ink_mute, 0, 1,    1,
+  640,  72,  "ATTENTION MATRIX A  ·  8 KEYS (ROWS) × 8 QUERIES (COLUMNS)", 13, mono, "plain", ink_mute, 0, 1,    1,
   640,  408, "a = [soft](arg)maxβ(Kᵀq)    h = V a    H = V A    β = 1/√d", 17, mono, "plain", ink, 0, 1, 1,
   72,   500, "THE ENCODER MODULE",                                      13,    mono,    "plain", ink_mute, 0,      1,      1,
   72,   660, cross_txt,                                                 15,    sans,    "plain", ink_soft, 0,      1,      1.45,
