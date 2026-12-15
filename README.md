@@ -1,3 +1,125 @@
 # ggplot-musings
-Data-Viz tutorials and code snippets
-For quick and easy data viz lessons for everyday data viz tasks
+
+**Explanatory data visualisations in R, built with `ggplot2` and the `tidyverse`.** Each folder holds the code and the finished graphic, so you can see the result and then learn how it was made.
+
+![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
+![ggplot2](https://img.shields.io/badge/ggplot2-1A162D)
+![tidyverse](https://img.shields.io/badge/tidyverse-1A162D?logo=tidyverse&logoColor=white)
+[![Follow on X](https://img.shields.io/badge/X-@RProDigest-000000?logo=x&logoColor=white)](https://x.com/RProDigest)
+
+---
+
+## Featured: visual notes on deep learning and AI
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="Why%20go%20Deep"><img src="Why%20go%20Deep/Plots/why_go_deep_lecun.png" alt="Why go deep? Because the world is compositional"></a>
+<br><b><a href="Why%20go%20Deep">Why go deep?</a></b><br>
+Yann LeCun's case for deep learning: images, text and speech are built in layers of increasing abstraction.
+</td>
+<td width="50%" valign="top">
+<a href="Linear%20Algebra%20and%20DataViz"><img src="Linear%20Algebra%20and%20DataViz/Plots/space_stretching.png" alt="Classification is geometry: stretch the space"></a>
+<br><b><a href="Linear%20Algebra%20and%20DataViz">Classification is geometry</a></b><br>
+Alfredo Canziani's notes on how networks stretch space, with every transformation computed in R.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Attention%20and%20the%20Transformer"><img src="Attention%20and%20the%20Transformer/Plots/attention_transformer.png" alt="Attention is a soft lookup: ask every key"></a>
+<br><b><a href="Attention%20and%20the%20Transformer">Attention and the Transformer</a></b><br>
+Hard and soft attention maps, the encoder module and positional encoding, from Canziani's NYU notes.
+</td>
+<td width="50%" valign="top">
+<a href="AI%20RAN"><img src="AI%20RAN/ai_ran_crossing_the_chasm_v2.png" alt="AI-RAN is crossing the chasm"></a>
+<br><b><a href="AI%20RAN">AI-RAN is crossing the chasm</a></b><br>
+AI-RAN on the diffusion-of-innovations curve, with the three pillars that bridge Moore's chasm.
+</td>
+</tr>
+</table>
+
+---
+
+## Gallery
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="AI%20History"><img src="AI%20History/ai_history.png" alt="From threshold logic to deep learning"></a>
+<br><b><a href="AI%20History">From threshold logic to deep learning</a></b><br>
+Ten milestones in the history of AI: two waves of enthusiasm, two retreats, then breakthroughs.
+</td>
+<td width="50%" valign="top">
+<a href="Compute"><img src="Compute/Plot/scaling_laws_twitter.png" alt="More compute, lower error"></a>
+<br><b><a href="Compute">More compute, lower error</a></b><br>
+Illustrative scaling laws on a log-log scale, after Kaplan et al. (2020) and Hoffmann et al. (2022).
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="DataCentreSimulation"><img src="DataCentreSimulation/simpsons_paradox_water_usage.png" alt="Simpson's paradox in water usage"></a>
+<br><b><a href="DataCentreSimulation">Simpson's paradox: water usage</a></b><br>
+Why an "average" misleads: data centres versus golf courses, globally and locally.
+</td>
+<td width="50%" valign="top">
+<a href="Let%20The%20Data%20Speak"><img src="Let%20The%20Data%20Speak/let-the-data-speak.png" alt="Let the data speak"></a>
+<br><b><a href="Let%20The%20Data%20Speak">Let the data speak</a></b><br>
+The same numbers on two axes: how a truncated scale turns a 4% change into a dramatic story.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Globe_Plot_Europe"><img src="Globe_Plot_Europe/Plots/europe_marriage.png" alt="Marriage age in Europe"></a>
+<br><b><a href="Globe_Plot_Europe">Marriage age in Europe</a></b><br>
+A globe-style map of the average age women marry across Europe, from Eurostat data.
+</td>
+<td width="50%" valign="top">
+<a href="TidyPlots"><img src="TidyPlots/GreenHouseEmissions/GHG_Emissions.png" alt="Greenhouse gas emissions"></a>
+<br><b><a href="TidyPlots">Greenhouse gas emissions</a></b><br>
+Emissions by country income group, in megatonnes of CO₂ equivalent per year.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="TidyPlots"><img src="TidyPlots/heat_map.png" alt="Life expectancy by continent"></a>
+<br><b><a href="TidyPlots">Life expectancy by continent</a></b><br>
+A Gapminder heat map of mean life expectancy from 1952 to 2007.
+</td>
+<td width="50%" valign="top">
+<a href="penguins"><img src="penguins/penguins.png" alt="Palmer penguins: body mass versus flipper length"></a>
+<br><b><a href="penguins">Palmer penguins</a></b><br>
+Gentoo penguins' size advantage: body mass against flipper length by species and sex.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ggforce"><img src="ggforce/example_ggfotify.png" alt="Penguins annotated with ggforce"></a>
+<br><b><a href="ggforce">ggforce annotations</a></b><br>
+Shorter flippers versus longer reach, with outliers called out using <code>ggforce</code> and <code>tidyclust</code>.
+</td>
+<td width="50%" valign="top">
+<a href="MyXBanner"><img src="MyXBanner/RProDigest_Banner_.png" alt="RProDigest X banner"></a>
+<br><b><a href="MyXBanner">X banner</a></b><br>
+The workflow behind the RProDigest banner on X, made with the tidyverse.
+</td>
+</tr>
+</table>
+
+---
+
+## More code
+
+| Folder | What it covers |
+|---|---|
+| [ggalluvial](ggalluvial) | Flow diagrams with `ggalluvial` and interactive `parcats`, using Gapminder data for Asia |
+| [ggplot_vs_lattice](ggplot_vs_lattice) | "A tale of two libraries": monthly CRAN downloads of `ggplot2` versus `lattice`, via `cranlogs` |
+| [ggplot use title instead of legend](ggplot%20use%20title%20instead%20of%20legend) | Replacing a legend with a coloured title |
+| [USA_BivariatePlot](USA_BivariatePlot) | A bivariate choropleth of the USA |
+| [Top Topics on Twitter](Top%20Topics%20on%20Twitter) | Charting the top topics on Twitter |
+| [Trends](Trends) | A US trend atlas and trending topics on X |
+
+---
+
+## Author
+
+**[@RProDigest](https://github.com/RProDigest)** · [X](https://x.com/RProDigest) · [LinkedIn](https://www.linkedin.com/in/mubanga-nsofu/)
