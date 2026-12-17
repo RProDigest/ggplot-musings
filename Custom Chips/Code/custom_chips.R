@@ -199,7 +199,10 @@ p <- ggplot() +
   txt(W - 42, 868, "Created by @RProDigest using the tidyverse · 12.17.2026", 12.5, ink_mute, mono,
       hjust = 1)
 
-agg_png("custom_chips.png", width = W * 2, height = H * 2, res = 144, background = bg)
+# Saves into Plots/ whether you run it from the project folder or from Code/
+plots_dir <- if (dir.exists("Plots")) "Plots" else if (dir.exists("../Plots")) "../Plots" else "."
+out <- file.path(plots_dir, "custom_chips.png")
+agg_png(out, width = W * 2, height = H * 2, res = 144, background = bg)
 print(p)
 invisible(dev.off())
 

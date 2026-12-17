@@ -36,6 +36,15 @@ Hard and soft attention maps, the encoder module and positional encoding, from C
 AI-RAN on the diffusion-of-innovations curve, with the three pillars that bridge Moore's chasm.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Custom%20Chips"><img src="Custom%20Chips/Plots/custom_chips.png" alt="NVIDIA's customers are becoming its competitors"></a>
+<br><b><a href="Custom%20Chips">Custom chips: is it working?</a></b><br>
+Broadcom against NVIDIA in three numbers: growth, quarterly revenue and a forecast that custom chips could out-ship GPUs by 2028.
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ---

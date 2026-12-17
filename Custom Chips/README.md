@@ -56,7 +56,7 @@ Set your working directory to this folder, then run:
 source("Code/custom_chips.R")
 ```
 
-The script writes **`custom_chips.png`** to the current working directory: a 1600 × 900 px layout rendered at 2× (3200 × 1800 px, 16:9) with `ragg` for crisp text. That size suits the X/Twitter timeline. The copy in `Plots/` is that output.
+The script writes **`Plots/custom_chips.png`**: a 1600 × 900 px layout rendered at 2× (3200 × 1800 px, 16:9) with `ragg` for crisp text. That size suits the X/Twitter timeline. It also saves into `Plots/` if you run it from inside `Code/`.
 
 ### Configuration
 
