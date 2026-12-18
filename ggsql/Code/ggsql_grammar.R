@@ -123,7 +123,7 @@ inset <- ggplot(peng, aes(x = bill_len, y = bill_dep, colour = species)) +
     plot.margin = margin(2, 4, 2, 2)
   )
 
-# grob of the inset, built on a file-less device so no Rplots.pdf is left behind
+# grob of the inset, drawn onto the canvas at export (see step 6)
 pdf(NULL); inset_grob <- suppressWarnings(ggplotGrob(inset)); invisible(dev.off())
 
 # ---- 3. Why it matters (claims as stated on ggsql.org) ------------
@@ -222,9 +222,6 @@ p <- ggplot() +
              fontface = face, colour = colour, hjust = hjust, vjust = vjust,
              lineheight = lh)) +
 
-  # the inset chart (y is reversed, so the box is given as negative canvas y)
-  annotation_custom(inset_grob, xmin = 64, xmax = 540, ymin = -820, ymax = -548) +
-
   scale_fill_identity() +
   scale_colour_identity() +
   scale_x_continuous(limits = c(0, W), expand = c(0, 0)) +
@@ -240,5 +237,16 @@ plots_dir <- if (dir.exists("Plots")) "Plots" else if (dir.exists("../Plots")) "
 out <- file.path(plots_dir, "ggsql_grammar.png")
 agg_png(out, width = W * 2, height = H * 2, res = 72 * 2, background = bg)
 print(p)
+# The inset chart is drawn straight onto the canvas with grid, in canvas px.
+# (annotation_custom() inside a scale_y_reverse() plot lands off-canvas in
+# recent ggplot2 versions, which is why the chart went missing.)
+inset_box <- c(x0 = 64, x1 = 540, y0 = 548, y1 = 820)   # px, y measured from the top
+grid::pushViewport(grid::viewport(
+  x = inset_box[["x0"]] / W, y = 1 - inset_box[["y1"]] / H,
+  width  = (inset_box[["x1"]] - inset_box[["x0"]]) / W,
+  height = (inset_box[["y1"]] - inset_box[["y0"]]) / H,
+  just = c("left", "bottom")))
+grid::grid.draw(inset_grob)
+grid::popViewport()
 invisible(dev.off())
 message("Saved: ", normalizePath(out))
