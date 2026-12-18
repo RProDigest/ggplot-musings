@@ -43,6 +43,9 @@ AI-RAN on the diffusion-of-innovations curve, with the three pillars that bridge
 Broadcom against NVIDIA in three numbers: growth, quarterly revenue and a forecast that custom chips could out-ship GPUs by 2028.
 </td>
 <td width="50%" valign="top">
+<a href="ggsql"><img src="ggsql/Plots/ggsql_grammar.png" alt="SQL, meet the grammar of graphics"></a>
+<br><b><a href="ggsql">SQL, meet the grammar of graphics</a></b><br>
+Posit's ggsql, clause by clause: a SQL query that draws a chart, with the ggplot2 twin of every layer.
 </td>
 </tr>
 </table>
