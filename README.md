@@ -115,6 +115,14 @@ Shorter flippers versus longer reach, with outliers called out using <code>ggfor
 The workflow behind the RProDigest banner on X, made with the tidyverse.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Toyota%20Diesel"><img src="Toyota%20Diesel/Plots/toyota_v6_vs_v8.png" alt="The smaller 3.3L V6 diesel out-muscles Toyota's 4.5L V8"></a>
+<br><b><a href="Toyota%20Diesel">Toyota diesel: V6 versus V8</a></b><br>
+Toyota's 3.3L V6 diesel against the 4.5L V8 it replaces: 13.5% more power and 7.7% more torque.
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ---
