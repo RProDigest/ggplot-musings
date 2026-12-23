@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse` and `ggtext`, in the same light style as [Toyota Diesel](../Toyota%20Diesel). It compares the share of people using the Internet in each ITU region in 2020 and 2026. Africa rose from 27% to 42%, yet it is still the only region where most people are offline. 2020 is the grey baseline and 2026 is blue throughout.
 
+![Africa is coming online, but most people are still offline](Plots/internet_use_by_region.png)
+
 ---
 
 ## What the graphic shows
@@ -23,7 +25,7 @@ Internet Use Africa/
 ├── Code/
 │   └── internet_use_by_region.R   # builds the graphic
 └── Plots/
-    └── internet_use_by_region.png # 3200 × 1800 px output (16:9), created when you run the script
+    └── internet_use_by_region.png # 3200 × 1800 px output (16:9)
 ```
 
 ---

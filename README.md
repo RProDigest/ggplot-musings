@@ -121,7 +121,11 @@ The workflow behind the RProDigest banner on X, made with the tidyverse.
 <br><b><a href="Toyota%20Diesel">Toyota diesel: V6 versus V8</a></b><br>
 Toyota's 3.3L V6 diesel against the 4.5L V8 it replaces: 13.5% more power and 7.7% more torque.
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="Internet%20Use%20Africa"><img src="Internet%20Use%20Africa/Plots/internet_use_by_region.png" alt="Africa is coming online, but most people are still offline"></a>
+<br><b><a href="Internet%20Use%20Africa">Internet use by region</a></b><br>
+ITU internet use, 2020 against 2026: Africa rose from 27% to 42%, the only region still below half online.
+</td>
 </tr>
 </table>
 
