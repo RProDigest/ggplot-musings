@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the same dark 1600 × 900 style as [Why go Deep](../Why%20go%20Deep). It shows how far 5G reaches in each ITU region, how far apart high-income and low-income countries are, and the 282 million people who have no mobile broadband at all.
 
+![5G Reaches 59% of the World. Africa: 15%.](Plots/5g_coverage_by_region.png)
+
 ---
 
 ## What the graphic shows

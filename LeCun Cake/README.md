@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, a sequel to [Why go Deep](../Why%20go%20Deep) in the same style. It draws Yann LeCun's cake analogy as data: how much information the machine is given per sample in reinforcement learning (the cherry), supervised learning (the icing) and self-supervised learning (the génoise).
 
+![Count the Bits: the Cake Is Self-supervised](Plots/lecun_cake.png)
+
 ---
 
 ## What the graphic shows

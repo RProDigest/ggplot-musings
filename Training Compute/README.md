@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the same dark style as [Why go Deep](../Why%20go%20Deep) and a follow-on to [Compute](../Compute). Every dot is a notable AI model in Epoch AI's open data since 2010, on a log scale of training compute. A straight line fitted to log10(FLOP) against date gives the growth per year and the doubling time, and those numbers go straight into the headline.
 
+![Training Compute Doubles Every N Months](Plots/training_compute.png)
+
 ---
 
 ## What the graphic shows
