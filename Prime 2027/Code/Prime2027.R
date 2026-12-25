@@ -1,4 +1,22 @@
-# Run in R 4.1+ with install.packages(c("dplyr", "ggplot2"))
+# ------------------------------------------------------------------
+# "2027 ends a 1,848-year wait": X/Twitter visual on prime years
+#
+# Finds every year from 1 to 2027 that is a safe prime, a super-prime
+# and a lower twin prime, then draws them on a timeline with ggplot2.
+# Output: 5:4 PNG, 2400 x 1920 px.
+# Run in R 4.1+ with
+#   install.packages(c("dplyr", "ggplot2", "ragg", "systemfonts"))
+# By @RProDigest
+# 25th December 2026
+# ------------------------------------------------------------------
+
+# Make sure the \u00d7 glyph renders. Windows (R >= 4.2) and macOS are
+# already UTF-8, so only switch locale when the session isn't.
+if (!l10n_info()$`UTF-8`) {
+  for (loc in c("C.UTF-8", "en_US.UTF-8", "en_ZA.UTF-8", "English_United States.utf8")) {
+    if (suppressWarnings(Sys.setlocale("LC_CTYPE", loc)) != "") break
+  }
+}
 library(dplyr)
 library(ggplot2)
 
@@ -78,4 +96,9 @@ p <- ggplot() +
   txt(35,c(14.2,9.4,4.6),c("2027 = 2 \u00d7 1013 + 1, and 1013 is prime.",
                            "2027 is the 307th prime, and 307 is prime.",
                            "2027 and 2029 are both prime."),6.2)
-ggsave("Prime2027.png",p,width=10,height=8,units="in",dpi=240,bg=paper)
+
+# Saves into Plots/ whether you run it from the project folder or from Code/
+plots_dir <- if (dir.exists("Plots")) "Plots" else if (dir.exists("../Plots")) "../Plots" else "."
+out <- file.path(plots_dir, "Prime2027.png")
+# 10 x 8 in at 240 dpi = 2400 x 1920 px (5:4)
+ggsave(out,p,width=10,height=8,units="in",dpi=240,device=ragg::agg_png,bg=paper)

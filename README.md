@@ -127,6 +127,14 @@ Toyota's 3.3L V6 diesel against the 4.5L V8 it replaces: 13.5% more power and 7.
 ITU internet use, 2020 against 2026: Africa rose from 27% to 42%, the only region still below half online.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Prime%202027"><img src="Prime%202027/Plots/Prime2027.png" alt="2027 ends a 1,848-year wait"></a>
+<br><b><a href="Prime%202027">2027 ends a 1,848-year wait</a></b><br>
+Only five years from 1 to 2027 are a safe prime, a super-prime and a lower twin prime at once.
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ---
