@@ -41,10 +41,13 @@ pt <- function(px) px / .pt   # ggplot text size from px (device res = 72)
 
 # ---- 1. Bits per sample, on a log10 axis -------------------------
 # The slide gives words, not exact numbers, for RL and self-supervised
-# learning. The bars span the decade those words describe:
+# learning. Each range marker spans the decade those words describe:
 #   "A few bits for some samples"  -> 1 to 10 bits
 #   "10→10,000 bits per sample"    -> 10 to 10,000 bits (as stated)
 #   "Millions of bits per sample"  -> 1 to 10 million bits
+# The millions apply to images and video frames. One text token from a
+# 50,000-token vocabulary is at most log2(50,000), about 16 bits; text
+# gets its volume from predicting huge numbers of tokens.
 bits <- tribble(
   ~paradigm,                  ~layer,       ~lo,   ~hi,   ~slide,
   "Reinforcement learning",   "the cherry", 1,     1e1,   "A few bits for some samples",
@@ -87,11 +90,11 @@ cake <- tribble(
 
 # ---- 3. Free text blocks -----------------------------------------
 sub_txt <- str_wrap(
-  "A reward gives the machine a few bits. A label gives it more. Predicting the input itself, the missing word or the next frame, gives it millions of bits per sample.",
-  width = 48
+  "A reward gives the machine a few bits. A label gives it more. Predicting an image or the next video frame gives it millions of bits per sample. One text token from a 50,000-token vocabulary is at most about 16 bits, so text gets its volume from predicting huge numbers of tokens.",
+  width = 54
 )
 big_txt <- str_wrap(
-  "of bits per sample in self-supervised learning, against 10 to 10,000 for supervised learning and a few bits for some samples in RL.",
+  "of bits per sample when a self-supervised model predicts images or video frames, against 10 to 10,000 for supervised learning and a few bits for some samples in RL.",
   width = 54
 )
 
@@ -99,7 +102,7 @@ texts <- tribble(
   ~x,   ~y,  ~label,                                         ~size, ~family, ~face,   ~colour,  ~hjust, ~vjust, ~lh,
   72,   72,  "YANN LECUN  ·  WHY SELF-SUPERVISED LEARNING?", 14,    mono,    "plain", accent,   0,      1,      1,
   72,   104, "Count the bits.\nThe cake is\nself-supervised.", 52,  sans,    "bold",  ink,      0,      1,      1.02,
-  72,   300, sub_txt,                                        19,    sans,    "plain", ink_soft, 0,      1,      1.45,
+  72,   300, sub_txt,                                        17,    sans,    "plain", ink_soft, 0,      1,      1.45,
   ax_x0, 100, "INFORMATION GIVEN PER SAMPLE  ·  BITS, LOG SCALE", 13, mono,   "plain", ink_mute, 0,      1,      1,
   72,   532, "THE CAKE",                                     13,    mono,    "plain", ink_mute, 0,      1,      1,
   800,  532, "WHERE THE BITS COME FROM",                     13,    mono,    "plain", ink_mute, 0,      1,      1,
@@ -121,12 +124,17 @@ p <- ggplot() +
   geom_text(data = ticks, aes(x = x, y = 440, label = lab),
             family = mono, size = pt(13), colour = ink_mute) +
 
-  # bits bars, with the paradigm above and the slide's own words inside
-  geom_rect(data = bits, aes(xmin = x0, xmax = x1, ymin = y - 18, ymax = y + 18, fill = fill),
-            colour = NA) +
+  # range markers: a thin line across the range and a dot at each end, so
+  # position on the log axis carries the message, not bar length
+  geom_segment(data = bits, aes(x = x0, xend = x1, y = y, yend = y, colour = fill),
+               linewidth = 1.6, lineend = "round") +
+  geom_point(data = bits, aes(x = x0, y = y, fill = fill), shape = 21,
+             colour = bg, size = 6, stroke = 1.5) +
+  geom_point(data = bits, aes(x = x1, y = y, fill = fill), shape = 21,
+             colour = bg, size = 6, stroke = 1.5) +
   geom_text(data = bits, aes(x = ax_x0, y = y - 32, label = paste0(toupper(paradigm), "  ·  ", layer)),
             family = mono, size = pt(13), colour = "#C6CED8", hjust = 0) +
-  geom_text(data = bits, aes(x = if_else(step == 3, x0 - 14, x1 + 14), y = y, label = slide,
+  geom_text(data = bits, aes(x = if_else(step == 3, x0 - 22, x1 + 22), y = y, label = slide,
                              hjust = if_else(step == 3, 1, 0)),
             family = sans, fontface = "bold", size = pt(17), colour = ink) +
 

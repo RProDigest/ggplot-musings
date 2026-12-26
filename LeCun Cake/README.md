@@ -11,11 +11,13 @@ An explanatory data visualisation built in R with the `tidyverse`, a sequel to [
 | Panel | Meaning |
 |---|---|
 | **Headline** | Count the bits: the cake is self-supervised |
-| **Bits per sample** | Three bars on a log10 axis from 1 bit to 10 million bits, labelled with the slide's own words |
+| **Bits per sample** | Three range markers on a log10 axis from 1 bit to 10 million bits: a dot at each end of the range and a thin line between, so position on the axis carries the message. Labelled with the slide's own words |
 | **The cake** | Cherry, icing and génoise stacked, sized to match the analogy |
-| **Millions** | Self-supervised learning gets millions of bits per sample, against 10 to 10,000 for supervised learning and a few bits for some samples in RL |
+| **Millions** | A self-supervised model predicting images or video frames gets millions of bits per sample, against 10 to 10,000 for supervised learning and a few bits for some samples in RL |
 
-The slide gives words, not exact numbers, for RL and self-supervised learning. Their bars span the decade those words describe: 1 to 10 bits for "a few bits", and 1 to 10 million bits for "millions of bits". The supervised bar uses the slide's own 10 to 10,000.
+The slide gives words, not exact numbers, for RL and self-supervised learning. Their range markers span the decade those words describe: 1 to 10 bits for "a few bits", and 1 to 10 million bits for "millions of bits". The supervised marker uses the slide's own 10 to 10,000.
+
+The millions apply to images and video frames, not to text. One token from a 50,000-token vocabulary carries at most log2(50,000), about 16 bits, so text gets its volume from predicting huge numbers of tokens.
 
 ---
 
@@ -63,7 +65,7 @@ The script writes **`Plots/lecun_cake.png`**: a 1600 × 900 px layout rendered a
 | Setting | Where | Effect |
 |---|---|---|
 | `accent`, `bg`, `ink`, `ink_soft`, `ink_mute` | Palette & type | Colours, as in Why go Deep |
-| `bits` | Section 1 | Paradigms, bit ranges and the slide's wording |
+| `bits` | Section 1 | Paradigms, bit ranges for the range markers and the slide's wording |
 | `cake` | Section 2 | Layer sizes and colours |
 | `texts` | Section 3 | Every free text block |
 
