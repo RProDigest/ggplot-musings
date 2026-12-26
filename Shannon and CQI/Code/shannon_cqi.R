@@ -50,12 +50,15 @@ cqi <- tribble(
   mutate(
     eff      = qm * rate1024 / 1024,            # bits/s/Hz
     snr_min  = 10 * log10(2^eff - 1),            # Shannon minimum, dB
-    snr_next = lead(snr_min, default = 30),      # where the next step starts
+    snr_next = lead(snr_min, default = 32),      # where the next step starts
     mod      = factor(mod, levels = c("QPSK", "16QAM", "64QAM", "256QAM"))
   )
 
-shannon <- tibble(snr = seq(-12, 30, by = 0.05)) |>
+shannon <- tibble(snr = seq(-12, 32, by = 0.05)) |>
   mutate(eff = log2(1 + 10^(snr / 10)), label = "Shannon limit")
+# The label rides on the stretch of curve past CQI 15 (22.3 dB), where no
+# points or numbers sit, so it can't cover them.
+shannon_lab <- filter(shannon, snr >= 24.5, snr <= 31.5)
 
 top <- filter(cqi, cqi == 15)
 low <- filter(cqi, cqi == 1)
@@ -75,12 +78,13 @@ col_txt <- function(x, col) sprintf("<b style='color:%s'>%s</b>", col, x)
 
 title <- sprintf("Even a perfect receiver needs %.0f dB for 5G's top CQI", top$snr_min)
 subtitle <- paste0(
-  "The 15 steps of NR's 4-bit CQI table 2, placed at the lowest SNR Shannon allows for each. ",
+  "The 15 steps of NR's 4-bit CQI table 2, placed at the lowest SNR Shannon allows for each.<br>",
+  "Steps are coloured by modulation: ",
   col_txt("QPSK", mod_cols["QPSK"]), ", ",
   col_txt("16QAM", mod_cols["16QAM"]), ", ",
   col_txt("64QAM", mod_cols["64QAM"]), " and ",
   col_txt("256QAM", mod_cols["256QAM"]),
-  ".<br>Real receivers need more than this, so every step sits further right in practice."
+  ". Real receivers need more, so every step sits further right in practice."
 )
 caption <- paste0(
   "<b>Source:</b> 3GPP TS 38.214, Table 5.2.2.1-3 (4-bit CQI table 2); ",
@@ -99,10 +103,11 @@ calls <- cqi |>
 
 # ---- Plot ------------------------------------------------------------------
 p <- ggplot() +
-  # Shannon's limit, labelled along the curve itself (geomtextpath)
-  geom_textline(data = shannon, aes(snr, eff, label = label),
-                colour = ink, linewidth = 0.9, size = 5, family = font,
-                fontface = "bold", hjust = 0.93, vjust = -0.45) +
+  # Shannon's limit, with its label written along the curve (geomtextpath)
+  geom_line(data = shannon, aes(snr, eff), colour = ink, linewidth = 0.9) +
+  geom_textline(data = shannon_lab, aes(snr, eff, label = label),
+                text_only = TRUE, colour = ink, size = 5, family = font,
+                fontface = "bold", hjust = 0.5, vjust = -0.5) +
   # the CQI staircase
   geom_segment(data = cqi,
                aes(x = snr_min, xend = snr_next, y = eff, yend = eff, colour = mod),
@@ -121,9 +126,9 @@ p <- ggplot() +
                    con.colour = gray, con.size = 0.4, con.cap = 0) +
   scale_colour_manual(values = mod_cols, guide = "none") +
   scale_fill_manual(values = mod_cols, guide = "none") +
-  scale_x_continuous(limits = c(-12, 30), breaks = seq(-10, 30, 5),
+  scale_x_continuous(limits = c(-12, 32), breaks = seq(-10, 30, 5),
                      labels = \(x) paste0(x, " dB"), expand = expansion(0)) +
-  scale_y_continuous(limits = c(0, 9.2), breaks = 0:8, expand = expansion(0)) +
+  scale_y_continuous(limits = c(0, 11), breaks = seq(0, 10, 2), expand = expansion(0)) +
   coord_cartesian(clip = "off") +
   labs(title = title, subtitle = subtitle, caption = caption,
        x = "Signal-to-noise ratio", y = "Spectral efficiency (bits/s/Hz)") +
@@ -141,8 +146,8 @@ p <- ggplot() +
     plot.caption.position = "plot",
     plot.title    = element_markdown(face = "bold", size = 27, colour = ink,
                                      margin = margin(b = 8)),
-    plot.subtitle = element_markdown(size = 14.5, colour = "#4A4F54",
-                                     lineheight = 1.3, margin = margin(b = 14)),
+    plot.subtitle = element_textbox_simple(size = 14.5, colour = "#4A4F54",
+                                           lineheight = 1.3, margin = margin(b = 14)),
     plot.caption  = element_markdown(size = 11, colour = gray, hjust = 0,
                                      lineheight = 1.35, margin = margin(t = 16)),
     plot.margin   = margin(30, 40, 22, 30)
