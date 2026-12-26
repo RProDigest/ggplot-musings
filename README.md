@@ -139,6 +139,15 @@ Only five years from 1 to 2027 are a safe prime, a super-prime and a lower twin 
 A quote poster rebuilt from a photograph: board, pieces and crumpled note all drawn in ggplot2, with no image files.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Shannon%20and%20CQI"><img src="Shannon%20and%20CQI/Plots/shannon_cqi.png" alt="Even a perfect receiver needs 22 dB for 5G's top CQI"></a>
+<br><b><a href="Shannon%20and%20CQI">Even a perfect receiver needs 22 dB for 5G's top CQI</a></b><br>
+5G NR's CQI table 2 as a staircase under Shannon's limit: CQI 15 needs at least 22.3 dB.
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ---
@@ -149,7 +158,6 @@ Code is in each folder; the images join the gallery once they're rendered. Each 
 
 | Folder | What it will show | Extensions |
 |---|---|---|
-| [Shannon and CQI](Shannon%20and%20CQI) | 5G NR's CQI table 2 as a staircase under Shannon's limit: CQI 15 needs at least 22 dB | geomtextpath, ggforce |
 | [Mobile Money Africa](Mobile%20Money%20Africa) | Two-thirds of 2025's mobile money value moved in Sub-Saharan Africa (GSMA) | patchwork, ggfx |
 | [Usage Gap](Usage%20Gap) | 65% of Sub-Saharan Africa has a mobile broadband signal and doesn't use it (GSMA) | ggpattern, ggforce |
 | [Data Centre Electricity](Data%20Centre%20Electricity) | Data-centre electricity use from 415 TWh in 2024 to about 945 TWh in 2030 (IEA) | patchwork, ggfx |

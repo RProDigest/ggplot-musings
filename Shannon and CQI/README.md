@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the light style of [Toyota Diesel](../Toyota%20Diesel). It draws the 15 entries of 5G NR's 4-bit CQI table 2 (up to 256QAM) as a staircase under Shannon's limit, C/B = log₂(1 + SNR). Each step starts at the lowest SNR at which Shannon allows that spectral efficiency, so the chart shows how much signal quality each CQI needs even before any real-world loss.
 
+![Even a perfect receiver needs 22 dB for 5G's top CQI](Plots/shannon_cqi.png)
+
 ---
 
 ## ggplot2 extensions used
@@ -43,7 +45,7 @@ Shannon and CQI/
 ├── Code/
 │   └── shannon_cqi.R
 └── Plots/
-    └── shannon_cqi.png   # 3200 × 1800 px output (16:9), created when you run the script
+    └── shannon_cqi.png   # 3200 × 1800 px output (16:9)
 ```
 
 ---
@@ -72,7 +74,7 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/shannon_cqi.R")
 ```
 
-The script writes **`Plots/shannon_cqi.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline. The image isn't in the repo yet; it's added once the script has been run.
+The script writes **`Plots/shannon_cqi.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline.
 
 ---
 
