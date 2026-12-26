@@ -2,7 +2,7 @@
 
 A quote poster rebuilt from a photograph, drawn entirely in R with `ggplot2` and the `tidyverse`. The wooden board, the chess pieces, the crumpled note, its shadow and the lighting are all geoms. No image file is read at any point.
 
-> **The image is made by the script.** Run `Code/chess_quote.R` to create `Plots/chess_quote.png`.
+![In chess, the game ends when the king falls, not when a pawn takes your queen](Plots/chess_quote.png)
 
 ---
 
@@ -28,7 +28,7 @@ Chess Quote/
 ├── Code/
 │   └── chess_quote.R     # draws the poster
 └── Plots/
-    └── chess_quote.png   # 2000 × 2400 px output (5:6), created by the script
+    └── chess_quote.png   # 2000 × 2400 px output (5:6)
 ```
 
 ---

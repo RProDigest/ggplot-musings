@@ -133,7 +133,11 @@ ITU internet use, 2020 against 2026: Africa rose from 27% to 42%, the only regio
 <br><b><a href="Prime%202027">2027 ends a 1,848-year wait</a></b><br>
 Only five years from 1 to 2027 are a safe prime, a super-prime and a lower twin prime at once.
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="Chess%20Quote"><img src="Chess%20Quote/Plots/chess_quote.png" alt="In chess, the game ends when the king falls"></a>
+<br><b><a href="Chess%20Quote">In chess, the game ends when the king falls</a></b><br>
+A quote poster rebuilt from a photograph: board, pieces and crumpled note all drawn in ggplot2, with no image files.
+</td>
 </tr>
 </table>
 
