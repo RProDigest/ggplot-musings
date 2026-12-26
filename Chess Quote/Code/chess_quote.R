@@ -379,11 +379,19 @@ installed <- if (requireNamespace("systemfonts", quietly = TRUE)) {
 font <- c(intersect(font_candidates, installed), "sans")[1]
 message("Font used: ", font)
 
-# Width of a label in points at a font size of 1 pt.
+# Width of a label in points at a font size of 1 pt. systemfonts 1.2.4
+# replaced string_width()'s `bold` argument with `weight`, so the call
+# uses whichever one the installed version takes.
 measure <- function(label) {
-  w <- tryCatch(systemfonts::string_width(label, family = font, bold = TRUE,
-                                          size = 100, res = 72),
-                error = function(e) NA_real_)
+  w <- tryCatch({
+    if (utils::packageVersion("systemfonts") >= "1.2.4") {
+      systemfonts::string_width(label, family = font, weight = "bold",
+                                size = 100, res = 72)
+    } else {
+      systemfonts::string_width(label, family = font, bold = TRUE,
+                                size = 100, res = 72)
+    }
+  }, error = function(e) NA_real_)
   if (length(w) == 0 || is.na(w[1])) w <- nchar(label) * 100 * 0.56
   w[1] / 100
 }
