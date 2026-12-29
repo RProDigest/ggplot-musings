@@ -151,6 +151,15 @@ A quote poster rebuilt from a photograph: board, pieces and crumpled note all dr
 The IEA's Base Case goes from 415 TWh in 2024 to about 945 TWh in 2030, with 78% of the growth in the US and China.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Mobile%20Money%20Africa"><img src="Mobile%20Money%20Africa/Plots/mobile_money_africa.png" alt="67% of the world's mobile money moves in Sub-Saharan Africa"></a>
+<br><b><a href="Mobile%20Money%20Africa">Mobile money in Sub-Saharan Africa</a></b><br>
+GSMA data for 2025: $1.4 trillion of the $2.1 trillion moved in Sub-Saharan Africa, with South Asia next at $304 billion.
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ---
@@ -161,7 +170,6 @@ Code is in each folder; the images join the gallery once they're rendered. Each 
 
 | Folder | What it will show | Extensions |
 |---|---|---|
-| [Mobile Money Africa](Mobile%20Money%20Africa) | Two-thirds of 2025's mobile money value moved in Sub-Saharan Africa (GSMA) | patchwork, ggfx |
 | [Usage Gap](Usage%20Gap) | 65% of Sub-Saharan Africa has a mobile broadband signal and doesn't use it (GSMA) | ggpattern, ggforce |
 | [Inference Cost](Inference%20Cost) | GPT-3.5-level inference fell from $20 to $0.07 per million tokens (AI Index 2025) | geomtextpath, ggrepel, patchwork |
 

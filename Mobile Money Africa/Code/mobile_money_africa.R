@@ -101,7 +101,8 @@ p_regions <- ggplot(regions, aes(x = value_bn, y = region)) +
   geom_text(aes(label = lab, colour = lab_col), hjust = -0.12,
             family = sans, fontface = "bold", size = 5.4) +
   scale_colour_identity() +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.22))) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.26))) +
+  coord_cartesian(clip = "off") +
   labs(title = "TRANSACTION VALUE BY REGION  ·  2025") +
   theme_card() +
   theme(axis.text.y = element_text(colour = ink_soft, size = 14, hjust = 1,
@@ -113,7 +114,8 @@ p_global <- ggplot(global, aes(x = factor(year), y = value_tn)) +
             size = 4.6, colour = ink) +
   scale_fill_identity() +
   scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
-  labs(title = "WORLD  ·  US$ TRILLION A YEAR") +
+  coord_cartesian(clip = "off") +
+  labs(title = "WORLD  ·  US$ TRILLION") +
   theme_card() +
   theme(axis.text.x = element_text(colour = ink_soft, size = 13,
                                    margin = margin(t = 4)))
@@ -128,18 +130,18 @@ subtitle <- sprintf(
   ssa_active, global_active
 )
 caption <- paste0(
-  "<b>Source:</b> GSMA, State of the Industry Report on Mobile Money 2026 (2025 data). ",
-  "Shares computed from the six regional totals; 2021-24 world values read from the report's Figure 8.",
+  "<b>Source:</b> GSMA, State of the Industry Report on Mobile Money 2026 (2025 data).",
+  "<br>Shares computed from the six regional totals; 2021-24 world values read from the report's Figure 8.",
   "<br><b>Created by @RProDigest</b> &nbsp;·&nbsp; 26.12.2026"
 )
 
 p <- (p_regions + p_global) +
-  plot_layout(widths = c(2.2, 1)) +
+  plot_layout(widths = c(1.9, 1.1)) +
   plot_annotation(
     title = title, subtitle = subtitle, caption = caption,
     theme = theme(
       plot.background = element_rect(fill = bg, colour = NA),
-      plot.title    = element_markdown(family = sans, face = "bold", size = 30,
+      plot.title    = element_markdown(family = sans, face = "bold", size = 23.5,
                                        colour = ink, margin = margin(b = 10)),
       plot.subtitle = element_markdown(family = sans, size = 15, colour = ink_soft,
                                        lineheight = 1.35, margin = margin(b = 22)),

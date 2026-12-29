@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the dark style of [Why go Deep](../Why%20go%20Deep) and [5G Coverage](../5G%20Coverage). It compares mobile money transaction value by region in 2025 and shows the world total growing from 2021 to 2025.
 
+![67% of the world's mobile money moves in Sub-Saharan Africa](Plots/mobile_money_africa.png)
+
 ---
 
 ## ggplot2 extensions used
@@ -41,7 +43,7 @@ Mobile Money Africa/
 ├── Code/
 │   └── mobile_money_africa.R
 └── Plots/
-    └── mobile_money_africa.png   # 3200 × 1800 px output (16:9), created when you run the script
+    └── mobile_money_africa.png   # 3200 × 1800 px output (16:9)
 ```
 
 ---
@@ -70,7 +72,7 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/mobile_money_africa.R")
 ```
 
-The script writes **`Plots/mobile_money_africa.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline. The image isn't in the repo yet; it's added once the script has been run.
+The script writes **`Plots/mobile_money_africa.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline.
 
 ---
 
