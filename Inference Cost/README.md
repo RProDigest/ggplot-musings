@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the light style of [Toyota Diesel](../Toyota%20Diesel) and a companion to [Training Compute](../Training%20Compute): the compute used to train frontier models keeps rising, while the price of using a model of fixed quality keeps falling. It plots the AI Index's two price points on a log scale, with an inset of what one dollar buys.
 
+![GPT-3.5-level AI got 286 times cheaper in 23 months](Plots/inference_cost.png)
+
 ---
 
 ## ggplot2 extensions used
@@ -42,7 +44,7 @@ Inference Cost/
 ├── Code/
 │   └── inference_cost.R
 └── Plots/
-    └── inference_cost.png   # 3200 × 1800 px output (16:9), created when you run the script
+    └── inference_cost.png   # 3200 × 1800 px output (16:9)
 ```
 
 ---
@@ -71,7 +73,7 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/inference_cost.R")
 ```
 
-The script writes **`Plots/inference_cost.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline. The image isn't in the repo yet; it's added once the script has been run.
+The script writes **`Plots/inference_cost.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline.
 
 ---
 

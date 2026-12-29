@@ -158,20 +158,21 @@ The IEA's Base Case goes from 415 TWh in 2024 to about 945 TWh in 2030, with 78%
 GSMA data for 2025: $1.4 trillion of the $2.1 trillion moved in Sub-Saharan Africa, with South Asia next at $304 billion.
 </td>
 <td width="50%" valign="top">
+<a href="Usage%20Gap"><img src="Usage%20Gap/Plots/usage_gap.png" alt="790 million people in Sub-Saharan Africa have a signal and still don't use mobile internet"></a>
+<br><b><a href="Usage%20Gap">Covered but not connected</a></b><br>
+GSMA data for 2024: 65% of Sub-Saharan Africa has a mobile broadband signal and doesn't use it, the widest gap of any region.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Inference%20Cost"><img src="Inference%20Cost/Plots/inference_cost.png" alt="GPT-3.5-level AI got 286 times cheaper in 23 months"></a>
+<br><b><a href="Inference%20Cost">GPT-3.5-level AI got 286 times cheaper</a></b><br>
+Stanford's AI Index: from $20 to $0.07 per million tokens between November 2022 and October 2024.
+</td>
+<td width="50%" valign="top">
 </td>
 </tr>
 </table>
-
----
-
-## Coming next
-
-Code is in each folder; the images join the gallery once they're rendered. Each one uses ggplot2 extensions from the [extensions gallery](https://exts.ggplot2.tidyverse.org/gallery/).
-
-| Folder | What it will show | Extensions |
-|---|---|---|
-| [Usage Gap](Usage%20Gap) | 65% of Sub-Saharan Africa has a mobile broadband signal and doesn't use it (GSMA) | ggpattern, ggforce |
-| [Inference Cost](Inference%20Cost) | GPT-3.5-level inference fell from $20 to $0.07 per million tokens (AI Index 2025) | geomtextpath, ggrepel, patchwork |
 
 ---
 

@@ -29,17 +29,17 @@ library(ggtext)      # markdown text
 # ---- Data ------------------------------------------------------------------
 # Percent of population, 2024. People (millions) for Sub-Saharan Africa
 # are in `ssa_people` below.
-# CHECK BEFORE POSTING: the Middle East & North Africa row was read from a
-# flattened copy of Figure 4, where 51% and 46% could not be told apart.
-# Confirm which is "connected" against the chart in the PDF.
+# Middle East & North Africa and South Asia are both 46% connected. Checked
+# against GSMA's "Trends in Mobile Internet Connectivity" 2025 (p. 22) and,
+# for MENA, The Mobile Economy Middle East and North Africa 2025.
 gaps <- tribble(
   ~region,                       ~connected, ~usage, ~coverage,
   "North America",                81,         18,     1,
   "Europe & Central Asia",        77,         22,     1,
   "East Asia & Pacific",          76,         23,     1,
   "Latin America & Caribbean",    63,         32,     5,
-  "Middle East & North Africa",   51,         46,     3,   # check, see above
-  "South Asia",                   50,         46,     4,
+  "Middle East & North Africa",   46,         51,     3,
+  "South Asia",                   46,         50,     4,
   "Sub-Saharan Africa",           25,         65,    10,
   "World",                        58,         38,     4
 )
@@ -88,9 +88,9 @@ title <- paste0(
   "and still don't use mobile internet"
 )
 subtitle <- paste0(
-  "Share of each region's population in 2024 that is ", col_txt("connected", blue), ", ",
-  "covered by mobile broadband but not using it (", col_txt("usage gap", "#4A86D0"), "), ",
-  "or outside coverage (", col_txt("coverage gap", dark), ").<br>",
+  "Share of population, 2024: ", col_txt("connected", blue), ", ",
+  col_txt("usage gap", "#4A86D0"), " (covered but not using it), ",
+  col_txt("coverage gap", dark), " (outside coverage).<br>",
   "In Sub-Saharan Africa only 10% lack a signal. 65% have one and are offline, the widest usage gap of any region."
 )
 caption <- paste0(

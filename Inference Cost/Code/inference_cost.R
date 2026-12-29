@@ -117,7 +117,7 @@ p_inset <- ggplot(per_dollar, aes(tokens, when)) +
   geom_text(aes(label = lab), hjust = -0.06, family = font, fontface = "bold",
             size = 4, colour = ink) +
   scale_fill_manual(values = c(`Nov 2022` = light, `Oct 2024` = blue), guide = "none") +
-  scale_x_continuous(limits = c(0, max(per_dollar$tokens) * 1.75), expand = expansion(0)) +
+  scale_x_continuous(limits = c(0, max(per_dollar$tokens) * 2.1), expand = expansion(0)) +
   labs(title = "What $1 buys") +
   theme_void(base_family = font) +
   theme(

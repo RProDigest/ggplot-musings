@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the light style of [Toyota Diesel](../Toyota%20Diesel). Where [Internet Use Africa](../Internet%20Use%20Africa) and [5G Coverage](../5G%20Coverage) show how many people are online and how far networks reach, this one splits each region's population into three: connected, covered but not using mobile internet (the usage gap), and outside coverage (the coverage gap).
 
+![790 million people in Sub-Saharan Africa have a signal and still don't use mobile internet](Plots/usage_gap.png)
+
 ---
 
 ## ggplot2 extensions used
@@ -27,9 +29,9 @@ From the [ggplot2 extensions gallery](https://exts.ggplot2.tidyverse.org/gallery
 
 ---
 
-## Check before posting
+## Data notes
 
-The Middle East & North Africa row (51% connected, 46% usage gap, 3% coverage gap) was read from a flattened copy of the report's Figure 4, where the 51% and 46% couldn't be told apart. Check which is "connected" against the chart in the PDF before posting. Sub-Saharan Africa and the world total are also stated in the report's text.
+Middle East & North Africa and South Asia are both 46% connected, with usage gaps of 51% and 50%. The figure's text layout is hard to read by machine, so both rows were checked elsewhere: GSMA's *Trends in Mobile Internet Connectivity* 2025 (p. 22) starts both regions at 46%, and GSMA's *The Mobile Economy Middle East and North Africa 2025* gives 46%, 51% and 3%.
 
 ---
 
@@ -41,7 +43,7 @@ Usage Gap/
 ├── Code/
 │   └── usage_gap.R
 └── Plots/
-    └── usage_gap.png   # 3200 × 1800 px output (16:9), created when you run the script
+    └── usage_gap.png   # 3200 × 1800 px output (16:9)
 ```
 
 ---
@@ -70,7 +72,7 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/usage_gap.R")
 ```
 
-The script writes **`Plots/usage_gap.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline. The image isn't in the repo yet; it's added once the script has been run.
+The script writes **`Plots/usage_gap.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline.
 
 ---
 
