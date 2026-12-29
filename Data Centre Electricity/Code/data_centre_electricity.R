@@ -101,6 +101,7 @@ p_totals <- ggplot(totals, aes(year, twh)) +
   geom_text(aes(label = lab), vjust = -0.6, family = sans, fontface = "bold",
             size = 5.4, colour = ink) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.16))) +
+  coord_cartesian(clip = "off") +
   labs(title = "WORLD DATA CENTRES") +
   theme_card() +
   theme(axis.text.x = element_text(colour = ink_soft, size = 14, margin = margin(t = 4)))
@@ -110,7 +111,8 @@ p_growth <- ggplot(growth, aes(add_twh, where)) +
   geom_text(aes(label = lab), hjust = -0.12, family = sans, fontface = "bold",
             size = 5, colour = ink) +
   scale_fill_identity() +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.3))) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.58))) +
+  coord_cartesian(clip = "off") +
   labs(title = "WHERE THE EXTRA TWh GO, 2024-2030") +
   theme_card() +
   theme(axis.text.y = element_text(colour = ink_soft, size = 14, hjust = 1,
@@ -121,7 +123,8 @@ p_person <- ggplot(per_person, aes(kwh, who)) +
   geom_point(data = filter(per_person, who == "Africa"), colour = accent, size = 2.4) +
   geom_text(aes(label = lab), hjust = -0.15, family = sans, fontface = "bold",
             size = 5.4, colour = ink) +
-  scale_x_continuous(limits = c(0, 760), expand = expansion(0)) +
+  scale_x_continuous(limits = c(0, 960), expand = expansion(0)) +
+  coord_cartesian(clip = "off") +
   labs(title = "PER PERSON, 2024") +
   theme_card() +
   theme(axis.text.y = element_text(colour = ink_soft, size = 14, hjust = 1,
@@ -143,12 +146,12 @@ caption <- paste0(
 )
 
 p <- (p_totals | p_growth | p_person) +
-  plot_layout(widths = c(0.8, 1.5, 1.1)) +
+  plot_layout(widths = c(0.95, 1.5, 1.1)) +
   plot_annotation(
     title = title, subtitle = subtitle, caption = caption,
     theme = theme(
       plot.background = element_rect(fill = bg, colour = NA),
-      plot.title    = element_markdown(family = sans, face = "bold", size = 29,
+      plot.title    = element_markdown(family = sans, face = "bold", size = 24,
                                        colour = ink, margin = margin(b = 10)),
       plot.subtitle = element_markdown(family = sans, size = 15, colour = ink_soft,
                                        lineheight = 1.35, margin = margin(b = 22)),

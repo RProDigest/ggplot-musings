@@ -2,6 +2,8 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, in the dark style of [Why go Deep](../Why%20go%20Deep). It shows the IEA's Base Case for data-centre electricity use, where the growth to 2030 goes, and how far apart the United States and Africa are per person.
 
+![Data centres are on course to use 2.3 times the electricity by 2030](Plots/data_centre_electricity.png)
+
 ---
 
 ## ggplot2 extensions used
@@ -41,7 +43,7 @@ Data Centre Electricity/
 ├── Code/
 │   └── data_centre_electricity.R
 └── Plots/
-    └── data_centre_electricity.png   # 3200 × 1800 px output (16:9), created when you run the script
+    └── data_centre_electricity.png   # 3200 × 1800 px output (16:9)
 ```
 
 ---
@@ -70,7 +72,7 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/data_centre_electricity.R")
 ```
 
-The script writes **`Plots/data_centre_electricity.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline. The image isn't in the repo yet; it's added once the script has been run.
+The script writes **`Plots/data_centre_electricity.png`**: 3200 × 1800 px (16:9), saved with `ragg`. That size suits the X/Twitter timeline.
 
 ---
 

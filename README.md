@@ -146,6 +146,9 @@ A quote poster rebuilt from a photograph: board, pieces and crumpled note all dr
 5G NR's CQI table 2 as a staircase under Shannon's limit: CQI 15 needs at least 22.3 dB.
 </td>
 <td width="50%" valign="top">
+<a href="Data%20Centre%20Electricity"><img src="Data%20Centre%20Electricity/Plots/data_centre_electricity.png" alt="Data centres are on course to use 2.3 times the electricity by 2030"></a>
+<br><b><a href="Data%20Centre%20Electricity">Data centres: 2.3× the electricity by 2030</a></b><br>
+The IEA's Base Case goes from 415 TWh in 2024 to about 945 TWh in 2030, with 78% of the growth in the US and China.
 </td>
 </tr>
 </table>
@@ -160,7 +163,6 @@ Code is in each folder; the images join the gallery once they're rendered. Each 
 |---|---|---|
 | [Mobile Money Africa](Mobile%20Money%20Africa) | Two-thirds of 2025's mobile money value moved in Sub-Saharan Africa (GSMA) | patchwork, ggfx |
 | [Usage Gap](Usage%20Gap) | 65% of Sub-Saharan Africa has a mobile broadband signal and doesn't use it (GSMA) | ggpattern, ggforce |
-| [Data Centre Electricity](Data%20Centre%20Electricity) | Data-centre electricity use from 415 TWh in 2024 to about 945 TWh in 2030 (IEA) | patchwork, ggfx |
 | [Inference Cost](Inference%20Cost) | GPT-3.5-level inference fell from $20 to $0.07 per million tokens (AI Index 2025) | geomtextpath, ggrepel, patchwork |
 
 ---
