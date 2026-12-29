@@ -170,6 +170,9 @@ GSMA data for 2024: 65% of Sub-Saharan Africa has a mobile broadband signal and 
 Stanford's AI Index: from $20 to $0.07 per million tokens between November 2022 and October 2024.
 </td>
 <td width="50%" valign="top">
+<a href="Ants%20Never%20Quit"><img src="Ants%20Never%20Quit/Plots/ants_never_quit.png" alt="Ants never quit: a line of ants climbs a wall, swims a pool and digs under a boulder"></a>
+<br><b><a href="Ants%20Never%20Quit">Ants never quit</a></b><br>
+One trail, three obstacles: over the wall, across the pool, under the boulder. Every ant is drawn with ggplot2.
 </td>
 </tr>
 </table>
