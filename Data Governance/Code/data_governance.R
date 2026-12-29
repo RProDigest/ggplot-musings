@@ -1,7 +1,8 @@
 # The 4Ps of data governance: outline temple, after the original chart
 # By @RProDigest
 # install.packages(c("ggplot2", "ragg", "systemfonts"))
-# Source: https://unesdoc.unesco.org/ark:/48223/pf0000394518
+# Redrawn from a UNESCO and Said Business School, University of Oxford course
+# Framework: https://unesdoc.unesco.org/ark:/48223/pf0000394518
 library(ggplot2)
 
 # ---- Style: colours sampled from the original --------------------------------
@@ -56,8 +57,8 @@ p <- ggplot() +
   # Base
   frame(222, 1394, 780.5, 837.5, grey) +
   # Footer
-  txt(219, 895, paste0("Adapted from UNESCO et al., Data Governance Toolkit (2025)\n",
-                       "Licence: CC BY-SA 3.0 IGO"), 19, "#B9C6D3", h = 0, lh = 1.25) +
+  txt(219, 895, paste0("Redrawn from a UNESCO and Sa\u00efd Business School, University of Oxford course\n",
+                       "Framework: UNESCO et al., Data Governance Toolkit (2025)"), 19, "#B9C6D3", h = 0, lh = 1.25) +
   txt(1397, 895, "@RProDigest", 25, bold = TRUE, h = 1) +
   scale_x_continuous(limits = xlim, expand = c(0, 0)) +
   scale_y_reverse(limits = ylim, expand = c(0, 0)) +

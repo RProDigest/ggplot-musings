@@ -76,9 +76,12 @@ The script writes **`Plots/data_governance.png`**: 2520 × 1890 px (4:3), render
 
 ---
 
-## Source and licence
+## Source
 
-Adapted from UNESCO et al., [*Data Governance Toolkit: Navigating Data in the Digital Age*](https://unesdoc.unesco.org/ark:/48223/pf0000394518) (2025), licensed under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). The pillar descriptions are short summaries, not quotations. The graphic is shared under the same licence.
+- **Visual:** redrawn from a graphic in *AI and Digital Transformation in Government*, an online course by UNESCO and Saïd Business School, University of Oxford. The layout and colours follow the course graphic; the short pillar descriptions were added for this version.
+- **Framework:** UNESCO et al., [*Data Governance Toolkit: Navigating Data in the Digital Age*](https://unesdoc.unesco.org/ark:/48223/pf0000394518) (2025).
+
+Rights in the original course graphic remain with its owners.
 
 ---
 
