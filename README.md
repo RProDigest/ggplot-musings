@@ -146,6 +146,9 @@ A quote poster rebuilt from a photograph: board, pieces and crumpled note all dr
 5G NR's CQI table 2 as a staircase under Shannon's limit: CQI 15 needs at least 22.3 dB.
 </td>
 <td width="50%" valign="top">
+<a href="Data%20Governance"><img src="Data%20Governance/Plots/data_governance.png" alt="Data governance as a temple held up by four pillars"></a>
+<br><b><a href="Data%20Governance">The four pillars of data governance</a></b><br>
+UNESCO's toolkit as an outline temple: purpose, principles, people and processes, policies and technologies.
 </td>
 </tr>
 </table>
