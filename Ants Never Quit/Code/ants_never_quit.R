@@ -6,113 +6,145 @@ library(tidyverse)
 set.seed(7)
 
 # ---- Style -------------------------------------------------------------------
-sky <- "#F5EDDF"; soil <- "#2A1F1A"; ink <- "#2A1F1A"; soft <- "#7C6A5C"
-accent <- "#D8431A"; water <- "#4F95A3"; brick <- "#A9917A"; rock <- "#8A7768"
+sky <- "#F6EEE0"; ink <- "#241813"; ant <- "#1B110D"; soft <- "#7C6A5C"
+soils <- c("#3A2A22", "#302219", "#261A14"); accent <- "#DB4118"
 # Uses Inter (free, rsms.me/inter) when installed, otherwise Arial
 font <- if ("Inter" %in% systemfonts::system_fonts()$family) "Inter" else "Arial"
 
-# ---- The trail: canvas is 1000 x 1250 units, ground level at 430 --------------
-g <- 430
+# ---- The trail: canvas is 1000 x 1250 units, ground level at 500 --------------
+g <- 500; wall <- c(130, 230); pool <- c(400, 600); dig <- c(694, 906)
+wave <- function(x) g - 17 + 4 * sin((x - pool[1]) / 15)
+burrow <- function(t) g - 166 * (1 - abs(2 * t - 1)^3.2)
 trail <- bind_rows(
-  tribble(~x, ~y,  -60, g,  118, g,  118, 612,  214, 612,  214, g,  400, g),
-  tibble(x = seq(400, 590, 2), y = g - 16 + 4 * sin((x - 400) / 14)),  # swim
-  tibble(x = c(592, 660), y = g),
-  tibble(t = seq(0, 1, .01), x = 662 + 250 * t,                        # dig
-         y = g - 150 * (1 - abs(2 * t - 1)^2.6)) |> select(x, y),
-  tibble(x = 1080, y = g)
-) |>
-  distinct() |>
-  mutate(d = cumsum(replace_na(sqrt((x - lag(x))^2 + (y - lag(y))^2), 0)))
-at <- function(d) tibble(x = approx(trail$d, trail$x, d)$y,
-                         y = approx(trail$d, trail$y, d)$y)
+  tribble(~part, ~x, ~y, "start", -80, g, "start", wall[1], g,
+          "wall", wall[1], g + 198, "wall", wall[2], g + 198, "wall", wall[2], g,
+          "path", pool[1], g),
+  tibble(part = "pool", x = seq(pool[1], pool[2], 2), y = wave(x)),
+  tibble(part = "path", x = c(pool[2], dig[1]), y = g),
+  tibble(part = "dig", t = seq(0, 1, .01), x = dig[1] + diff(dig) * t, y = burrow(t)),
+  tibble(part = "end", x = c(dig[2] + 1, 1080), y = g)) |>
+  select(-t) |>
+  mutate(d = cumsum(sqrt((x - lag(x, default = -80))^2 + (y - lag(y, default = g))^2))) |>
+  distinct(d, .keep_all = TRUE)
+at   <- function(d) tibble(x = approx(trail$d, trail$x, d)$y,
+                           y = approx(trail$d, trail$y, d)$y)
+past <- slice(trail, 5:n())                          # after the wall, x only increases
+d_at <- function(x) approx(past$x, past$d, x, ties = "ordered")$y
+w0   <- wall[1] + 80                                  # distance at the foot of the wall
 
 # ---- One ant, side view: facing right, feet on y = 0 --------------------------
-oval <- function(part, cx, cy, a, b, tilt = 0) {
-  t <- seq(0, 2 * pi, length.out = 40)
-  tibble(part, x = cx + a * cos(t) * cos(tilt) - b * sin(t) * sin(tilt),
-         y = cy + a * cos(t) * sin(tilt) + b * sin(t) * cos(tilt))
+oval <- function(part, cx, cy, a, b, tilt = 0, taper = 0) {
+  t <- seq(0, 2 * pi, length.out = 60); r <- b * (1 + taper * cos(t))
+  tibble(part, x = cx + a * cos(t) * cos(tilt) - r * sin(t) * sin(tilt),
+         y = cy + a * cos(t) * sin(tilt) + r * sin(t) * cos(tilt))
 }
 body <- bind_rows(
-  oval("gaster", -14.5, 11, 9, 6, -.15), oval("waist", -4.2, 9.6, 2.2, 2.2),
-  oval("thorax", 2.5, 11, 6, 3.5, .1),   oval("head", 13, 13, 5.2, 4.5, -.2))
-limbs <- tribble(~part, ~x, ~y,
-  "l1", 0, 10,  "l1", -6, 14,  "l1", -13, 0,    "l2", 2, 9,  "l2", 0, 13.5, "l2", -3, 0,
-  "l3", 4, 9,   "l3", 8, 13,   "l3", 10, 0,     "l4", 1, 9,  "l4", -4, 9,   "l4", -8, 0,
-  "l5", 3, 9,   "l5", 4, 7,    "l5", 4, 0,      "l6", 5, 9,  "l6", 11, 8,   "l6", 15, 0,
-  "a1", 15, 16, "a1", 18, 23,  "a1", 25, 23,    "a2", 16, 15, "a2", 21, 20, "a2", 27, 18)
+  oval("1 gaster", -15.5, 12, 10, 6.6, -.12, -.12), oval("2 waist", -4.6, 10.4, 1.9, 2.5),
+  oval("3 thorax", 2.4, 12, 6.3, 3.3, .12, .2), oval("4 neck", 9, 13, 2, 1.7),
+  oval("5 head", 14.2, 13.8, 5.4, 4.6, -.25, -.1), oval("6 jaw", 19.2, 11.2, 2.4, 1.1, -.7))
+shine <- oval("7 shine", -16.5, 14.8, 5.6, 1.5, -.1)
+eye   <- oval("8 eye", 15.4, 15, 1.15, 1.25)
+leg <- function(part, hip, knee, foot) {                 # a bent leg, smoothed
+  t <- seq(0, 1, .1)
+  tibble(part, x = (1 - t)^2 * hip[1] + 2 * t * (1 - t) * knee[1] + t^2 * foot[1],
+         y = (1 - t)^2 * hip[2] + 2 * t * (1 - t) * knee[2] + t^2 * foot[2])
+}
+limbs <- function(step) bind_rows(
+  leg("a", c(0, 11),  c(-10, 24), c(-15 + step, 0)), leg("b", c(2.5, 10.5), c(0, 22), c(-4 - step, 0)),
+  leg("c", c(5, 11),  c(12, 24),  c(13 + step, 0)),  leg("d", c(0, 10),  c(-7, 16), c(-10 - step, 0)),
+  leg("e", c(2.5, 10), c(4, 16),  c(3 + step, 0)),   leg("f", c(5, 10.5), c(13, 18), c(18 - step, 0)),
+  leg("g", c(16, 17), c(17, 28),  c(26, 25)),        leg("h", c(17, 16), c(21, 25), c(29, 19)))
 
 # ---- The colony: place and turn an ant at each distance along the trail -------
-exit <- max(trail$d) - (1080 - 912)                 # where the tunnel surfaces
-ants <- tibble(d = c(66, 130, 238, 297, 354, 412, 476, 532, 588, 704, 768, 862, 924,
-                     986, 1084, exit - c(382, 320, 258, 196, 134, 72), exit + 42)) |>
-  mutate(id = row_number(), at(d),
-         back = at(d - 14), front = at(d + 14),
+start <- d_at(dig[1])
+ants <- tibble(d = c(58, 142, w0 + c(66, 150, 249, 352, 436), d_at(c(322, 452, 546, 648)),
+                     start + c(58, 152, 246, 340), d_at(954))) |>
+  mutate(id = row_number(), at(d), back = at(d - 16), front = at(d + 16),
          angle = atan2(front$y - back$y, front$x - back$x),
-         lead = d == max(d)) |>
-  select(id, x0 = x, y0 = y, angle, lead)
-place <- function(shape) crossing(ants, nest(shape, s = everything())) |>
-  unnest(s) |>
-  mutate(px = x0 + 1.12 * (x * cos(angle) - y * sin(angle)),
-         py = y0 + 1.12 * (x * sin(angle) + y * cos(angle)),
-         group = paste(id, part), col = if_else(lead, accent, "#17100C"))
+         step = rep_len(c(0, 2.6, -2.2), n()), lead = d == max(d)) |>
+  mutate(y = if_else(between(x, pool[1], pool[2]), y - 9, y)) |>   # swimmers sit low
+  select(id, x0 = x, y0 = y, angle, step, lead)
+place <- function(data) data |>
+  mutate(px = x0 + 1.42 * (x * cos(angle) - y * sin(angle)),
+         py = y0 + 1.42 * (x * sin(angle) + y * cos(angle)),
+         group = paste(id, part), col = if_else(lead, accent, ant))
+copies <- function(shape) crossing(ants, nest(shape, s = everything())) |> unnest(s) |> place()
+legs   <- ants |> mutate(s = map(step, limbs)) |> unnest(s) |> place()
 
 # ---- Scenery ------------------------------------------------------------------
 bricks <- expand_grid(row = 0:5, k = 0:2) |>
-  mutate(off = if_else(row %% 2 == 0, 0, -24), x1 = pmax(120, 120 + 48 * k + off),
-         x2 = pmin(212, 120 + 48 * (k + 1) + off), y1 = g + 30 * row, y2 = y1 + 30) |>
+  mutate(x1 = pmax(wall[1] + 2, wall[1] + 2 + 48 * k - if_else(row %% 2 == 0, 0, 24)),
+         x2 = pmin(wall[2] - 2, wall[1] + 2 + 48 * (k + 1) - if_else(row %% 2 == 0, 0, 24)),
+         y1 = g + 33 * row, fill = sample(c("#B4957A", "#AB8B70", "#BD9F85"), n(), TRUE)) |>
   filter(x2 > x1)
-wall_x <- tibble(x = seq(400, 590, 2), y = g - 9 + 5 * sin((x - 400) / 14))
-pool <- bind_rows(wall_x, tibble(t = seq(0, pi, .05), x = 495 + 95 * cos(t),
-                                 y = g - 12 - 100 * sin(t)^.6) |> select(x, y))
-basin <- tibble(x = c(400, 590, 590, 400), y = c(g + 1, g + 1, g - 14, g - 14))
-boulder <- tibble(x = c(716, 712, 732, 764, 800, 838, 858, 856),
-                  y = c(g - 4, 480, 536, 572, 580, 556, 496, g - 4))
-facet <- tibble(x = c(732, 764, 800, 838, 806, 766), y = c(536, 572, 580, 556, 540, 528))
-tunnel <- tibble(t = seq(-.03, 1.03, .01), x = 662 + 250 * t,
-                 y = g - 150 * (1 - abs(2 * t - 1)^2.6)) |>
+strata <- expand_grid(layer = 1:2, x = seq(0, 1000, 5)) |>
+  mutate(top = c(345, 262)[layer] + 9 * sin(x / c(120, 165)[layer] + layer) + 4 * sin(x / 41),
+         fill = soils[layer + 1])
+bowl <- function(drop = 0) bind_rows(                 # the pool, filled up to a level
+  tibble(x = seq(pool[1], pool[2], 2), y = wave(x)),
+  tibble(t = seq(0, pi, .02), x = mean(pool) + 100 * cos(t),
+         y = g - 17 - 112 * sin(t)^.6) |> select(x, y)) |>
+  mutate(y = pmin(y, wave(x + drop) - drop))
+gap  <- tibble(x = pool[c(1, 2, 2, 1)], y = g + c(1, 1, -24, -24))
+rim  <- tribble(~x, ~y, -72, -5, -80, 48, -64, 108, -32, 146, 12, 156, 50, 130, 74, 76, 70, -5)
+core <- tribble(~x, ~y, -28, 84, 18, 96, 6, 34)
+rock <- tribble(~a, ~b, ~c, ~fill,                      # corners: 1-8 rim, 9-11 core
+  1, 2, 11, "#8E7A6A",  2, 9, 11, "#9C8877",  2, 3, 9, "#A99684",  3, 4, 9, "#B9A694",
+  4, 5, 10, "#BFAD9B",  4, 9, 10, "#AE9B89",  5, 6, 10, "#9F8C7B", 6, 7, 10, "#86725F",
+  7, 10, 11, "#7B6858", 9, 10, 11, "#9A8776", 7, 8, 11, "#75634F", 1, 8, 11, "#7B6857") |>
+  mutate(id = row_number()) |>
+  pivot_longer(a:c, values_to = "k") |>
+  mutate(slice(bind_rows(rim, core), k), x = .9 * x + mean(dig), y = .98 * y + g)
+tunnel <- tibble(t = seq(-.03, 1.03, .01), x = dig[1] + diff(dig) * t, y = burrow(t)) |>
   mutate(dx = coalesce(lead(x), x) - coalesce(lag(x), x),
          dy = coalesce(lead(y), y) - coalesce(lag(y), y), n = sqrt(dx^2 + dy^2),
-         x = x - 17 * dy / n, y = y + 17 * dx / n)
-grit <- tibble(x = runif(420, 0, 1000), y = runif(420, 0, g - 14), s = runif(420, .2, 1.5)) |>
-  filter(!(x < 480 & between(y, 120, 245)), !between(y, 30, 85))
+         x = x - 20 * dy / n, y = y + 20 * dx / n)
+grit <- tibble(x = runif(380, 0, 1000), y = runif(380, 0, g - 16), s = runif(380, .2, 1.7)) |>
+  filter(!(x < 500 & between(y, 128, 262)), !between(y, 34, 92))
 labels <- tribble(~x, ~cause, ~effect,
-                  165, "Block the path", "They climb.",
-                  495, "Flood it",       "They swim.",
-                  787, "Bury it",        "They dig.")
+                  mean(wall), "Block the path", "They climb.",
+                  mean(pool), "Flood it",       "They swim.",
+                  mean(dig),  "Bury it",        "They dig.")
 
 # ---- Draw ---------------------------------------------------------------------
 lw  <- function(u) u / 100 * 96 / .pt                # canvas units to linewidth
 txt <- function(x, y, s, px, col = ink, face = "bold", h = 0)
   annotate("text", x = x, y = y, label = s, size = px * .254, colour = col,
            family = font, fontface = face, hjust = h, vjust = 0)
+walked <- filter(trail, d <= d_at(dig[2] + 1)) |> add_row(x = 975, y = g)
 
 p <- ggplot(mapping = aes(x, y)) +
-  annotate("rect", xmin = 0, xmax = 1000, ymin = 0, ymax = g, fill = soil) +
-  geom_point(data = grit, aes(size = s), colour = "#5A463A", alpha = .55) +
-  scale_size_identity() +
-  # Tunnel, pool, wall, boulder
-  geom_path(data = tunnel, colour = sky, linewidth = lw(46), lineend = "butt", linejoin = "round") +
-  geom_polygon(data = basin, fill = sky) +
-  geom_polygon(data = pool, fill = "#3C7E8C") +
-  geom_rect(data = bricks, aes(xmin = x1, xmax = x2, ymin = y1, ymax = y2),
-            inherit.aes = FALSE, fill = brick, colour = sky, linewidth = lw(3)) +
-  geom_polygon(data = boulder, fill = rock, colour = rock, linewidth = lw(10), linejoin = "round") +
-  geom_polygon(data = facet, fill = "#A08D7D") +
-  # Ants
-  geom_path(data = place(limbs), aes(px, py, group = group, colour = col),
-            linewidth = lw(1.9), lineend = "round", linejoin = "round") +
-  geom_polygon(data = place(body), aes(px, py, group = group, fill = col)) +
-  scale_colour_identity() + scale_fill_identity() +
-  geom_polygon(data = pool, fill = water, alpha = .72) +   # water over the swimmers' legs
+  # Ground, tunnel, pool
+  annotate("rect", xmin = 0, xmax = 1000, ymin = 0, ymax = g, fill = soils[1]) +
+  geom_area(data = strata, aes(y = top, group = layer, fill = fill), position = "identity") +
+  geom_point(data = grit, aes(size = s), colour = "#6B5446", alpha = .5) +
+  geom_path(data = tunnel, colour = sky, linewidth = lw(46), linejoin = "round") +
+  geom_polygon(data = gap, fill = sky) +
+  geom_polygon(data = bowl(), fill = "#3F8796") +
+  geom_polygon(data = bowl(32), fill = "#347684") +
+  geom_polygon(data = bowl(66), fill = "#2A6572") +
+  # Wall and boulder
+  geom_rect(data = bricks, aes(xmin = x1, xmax = x2, ymin = y1, ymax = y1 + 33, fill = fill),
+            inherit.aes = FALSE, colour = sky, linewidth = lw(3)) +
+  geom_polygon(data = rock, aes(group = id, fill = fill, colour = fill), linewidth = lw(.8)) +
+  # The route, then the ants
+  geom_path(data = walked, colour = accent, linewidth = lw(3.6), linejoin = "round") +
+  geom_path(data = legs, aes(px, py, group = group, colour = col), linewidth = lw(2.3),
+            lineend = "round", linejoin = "round") +
+  geom_polygon(data = copies(body), aes(px, py, group = group, fill = col)) +
+  geom_polygon(data = copies(shine), aes(px, py, group = group), fill = "white", alpha = .2) +
+  geom_polygon(data = copies(eye), aes(px, py, group = group), fill = sky) +
+  geom_polygon(data = bowl(), fill = "#3F8796", alpha = .5) +   # water over the legs
+  scale_colour_identity() + scale_fill_identity() + scale_size_identity() +
   # Words
-  txt(56, 1040, "Ants", 158) +
-  txt(56, 893, "never quit.", 158, accent) +
-  txt(labels$x, 732, labels$cause, 30, soft, "plain", .5) +
-  txt(labels$x, 682, labels$effect, 40, ink, "bold", .5) +
-  txt(60, 194, "No complaints.", 44, "#C9B8A6", "plain") +
-  txt(60, 138, "Just another way.", 44, sky) +
-  txt(60, 48, "@RProDigest", 24, "#C9B8A6") +
-  txt(940, 48, "Made with the tidyverse in R", 22, "#A39181", "plain", 1) +
+  txt(54, 1070, "Ants", 160) +
+  txt(54, 925, "never quit.", 160, accent) +
+  txt(labels$x, 818, labels$cause, 30, soft, "plain", .5) +
+  txt(labels$x, 770, labels$effect, 40, ink, "bold", .5) +
+  txt(60, 208, "No complaints.", 46, "#CDBCA9", "plain") +
+  txt(60, 150, "Just another way.", 46, sky) +
+  txt(60, 54, "@RProDigest", 24, "#CDBCA9") +
+  txt(940, 54, "Made with the tidyverse in R", 22, "#A89686", "plain", 1) +
   coord_cartesian(xlim = c(0, 1000), ylim = c(0, 1250), expand = FALSE) +
   theme_void() +
   theme(plot.background = element_rect(fill = sky, colour = NA))

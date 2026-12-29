@@ -14,7 +14,7 @@ A poster drawn entirely in R with `ggplot2` and the `tidyverse`. One line of ant
 | **Flood it** | They swim across the pool |
 | **Bury it** | They dig under the boulder |
 
-The red ant at the far right is the one that made it through.
+A red line traces the whole route, and the red ant at the far right is the one that made it through.
 
 ---
 
@@ -61,9 +61,10 @@ The script writes **`Plots/ants_never_quit.png`**: 2160 × 2700 px (4:5), render
 
 | Setting | Where | Effect |
 |---|---|---|
-| `sky`, `soil`, `accent`, `water`, `brick`, `rock` | Style | Colours of the scene |
-| `trail` | The trail | The path the ants follow |
-| `body`, `limbs` | One ant | Shape of the ant |
+| `sky`, `ink`, `ant`, `soils`, `accent` | Style | Main colours of the poster |
+| `g`, `wall`, `pool`, `dig` | The trail | Ground level, and where each obstacle starts and ends |
+| `wave()`, `burrow()` | The trail | Shape of the water surface and the tunnel |
+| `body`, `limbs()` | One ant | Shape of the ant and its legs |
 | `ants` | The colony | Where each ant stands, as a distance along the trail |
 | `labels` | Scenery | The words above each obstacle |
 | `ggsave()` | End of script | Output size, resolution and file name |
@@ -72,11 +73,12 @@ The script writes **`Plots/ants_never_quit.png`**: 2160 × 2700 px (4:5), render
 
 ## How it works
 
-- **One trail.** The wall, pool and tunnel are all part of a single path. Each ant is placed by its distance along it, using `approx()`.
-- **One ant, 22 copies.** The ant is four ovals and eight lines. `crossing()` and `unnest()` copy it to every position, and a rotation turns each copy to follow the slope.
-- **Swimming.** The water is drawn twice: solid behind the ants, then see-through in front, so their legs sit below the surface.
+- **One trail.** The wall, pool and tunnel are all part of a single path. Each ant is placed by its distance along it, using `approx()`, and the red line is the same path drawn with `geom_path()`.
+- **One ant, 16 copies.** The body is a set of ovals and the legs are smooth curves with three different strides. `crossing()` and `unnest()` copy it to every position, and a rotation turns each copy to follow the slope.
+- **Swimming.** The water is drawn again, half see-through, in front of the ants, so their legs sit below the surface.
+- **The boulder.** Twelve triangles share eleven corner points, each filled with a lighter or darker shade.
 - **The tunnel.** The path is shifted sideways by a fixed distance and drawn as one thick line in the sky colour.
-- **Repeatable.** `set.seed(7)` puts the grit in the soil in the same place on every run.
+- **Repeatable.** `set.seed(7)` gives the same grit and brick colours on every run.
 
 ---
 
