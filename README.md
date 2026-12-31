@@ -179,7 +179,7 @@ One trail, three obstacles: over the wall, across the pool, under the boulder. E
 <td width="50%" valign="top">
 <a href="Innovation%20Rankings"><img src="Innovation%20Rankings/Plots/innovation_rankings.png" alt="South Korea, China, Japan and Singapore climbed the innovation rankings while most of Europe slipped"></a>
 <br><b><a href="Innovation%20Rankings">The innovation rankings, untwisted</a></b><br>
-The Economist's Global Innovation Index bump chart, retold as a before and after chart with ggforce: South Korea rose from 10th to 4th from 2020 to 2026, while most of Europe slipped.
+The Economist's Global Innovation Index bump chart, retold as a before and after chart with ggforce, with the original alongside: South Korea rose from 10th to 4th from 2020 to 2026, while most of Europe slipped.
 </td>
 <td width="50%" valign="top">
 </td>

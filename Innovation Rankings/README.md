@@ -2,7 +2,17 @@
 
 An explanatory data visualisation built in R with the `tidyverse`, `ggforce` and `ggtext`, in the light style of [Toyota Diesel](../Toyota%20Diesel). It retells The Economist's *"Don't get it twisted"* bump chart of the Global Innovation Index (October 2026) as a before and after chart: each economy's rank in 2020 and in 2026, with every rank checked against WIPO's own releases. South Korea rose from 10th to 4th, China and Japan each climbed four places and Singapore three, while seven of the nine European economies shown slipped. Switzerland, Sweden and the United States held the top three.
 
+### Before
+
+![The Economist's bump chart "Don't get it twisted": Global Innovation Index rankings of the top 15 economies, 2020-2026](Plots/economist_original.png)
+
+*The original: "Don't get it twisted", [The Economist](https://www.economist.com/graphic-detail/2026/10/02/the-most-innovative-countries-in-the-world), October 2026. Source: Global Innovation Index, WIPO.*
+
+### After
+
 ![South Korea, China, Japan and Singapore climbed the innovation rankings while most of Europe slipped](Plots/innovation_rankings.png)
+
+The full write-up is on [mubangansofu.com](https://mubangansofu.com/blog/2026-12-innovation-rankings-remake/).
 
 ---
 
@@ -42,6 +52,7 @@ Innovation Rankings/
 ├── Code/
 │   └── innovation_rankings.R   # builds the graphic
 └── Plots/
+    ├── economist_original.png  # the original chart, for comparison
     └── innovation_rankings.png # 3200 × 2400 px output (4:3)
 ```
 
