@@ -175,6 +175,15 @@ Stanford's AI Index: from $20 to $0.07 per million tokens between November 2022 
 One trail, three obstacles: over the wall, across the pool, under the boulder. Every ant is drawn with ggplot2.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Innovation%20Rankings"><img src="Innovation%20Rankings/Plots/innovation_rankings.png" alt="South Korea, China, Japan and Singapore made the biggest climbs in the innovation rankings. Most of Europe slipped."></a>
+<br><b><a href="Innovation%20Rankings">The innovation rankings, untwisted</a></b><br>
+The Economist's Global Innovation Index bump chart, redrawn with ggbump: South Korea rose from 10th to 4th from 2020 to 2026, while most of Europe slipped.
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 ---
