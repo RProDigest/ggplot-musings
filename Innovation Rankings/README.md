@@ -1,20 +1,25 @@
-# South Korea, China, Japan and Singapore Made the Biggest Climbs in the Innovation Rankings
+# South Korea, China, Japan and Singapore Climbed the Innovation Rankings While Most of Europe Slipped
 
-An explanatory data visualisation built in R with the `tidyverse`, `ggbump` and `ggtext`, in the light style of [Toyota Diesel](../Toyota%20Diesel). It redraws The Economist's *"Don't get it twisted"* bump chart of the Global Innovation Index (October 2026) with every rank checked against WIPO's own releases. From 2020 to 2026, South Korea rose from 10th to 4th, China and Japan each climbed four places and Singapore three, while seven of the nine European economies shown slipped. Switzerland, Sweden and the United States took the top three places in every edition.
+An explanatory data visualisation built in R with the `tidyverse`, `ggforce` and `ggtext`, in the light style of [Toyota Diesel](../Toyota%20Diesel). It retells The Economist's *"Don't get it twisted"* bump chart of the Global Innovation Index (October 2026) as a before and after chart: each economy's rank in 2020 and in 2026, with every rank checked against WIPO's own releases. South Korea rose from 10th to 4th, China and Japan each climbed four places and Singapore three, while seven of the nine European economies shown slipped. Switzerland, Sweden and the United States held the top three.
 
-![South Korea, China, Japan and Singapore made the biggest climbs in the innovation rankings. Most of Europe slipped.](Plots/innovation_rankings.png)
+![South Korea, China, Japan and Singapore climbed the innovation rankings while most of Europe slipped](Plots/innovation_rankings.png)
 
 ---
 
-## What changes from the original
+## Why a before and after chart
 
-| Original | This version |
+The original is a bump chart: 15 tangled lines across seven years, with six of them highlighted in similar blues and reds. It shows every wiggle, but the question most readers bring, who moved up and who moved down, takes work to answer. This version keeps that one question and drops the rest. The design follows Cara Thompson's advice in her talks [Level up your plots](https://cararthompson.github.io/nhsr2022_level-up-your-plots/level-up-your-plots_nhsr.html) and [Using colour and annotations for effective story telling](https://cararthompson.github.io/wu-colour-and-annotations/colour-and-annotations_workshops-for-ukraine):
+
+| Principle | What it does here |
 |---|---|
-| Six highlighted lines in similar blues and reds, the rest in pale grey | Colour carries one meaning for every line: blue rose, orange fell, grey held, measured from 2020 to 2026 |
-| Rank shown only at 1st, 5th, 10th and 15th | Every dot shows its rank |
-| Names on the right only | Names at both ends, with the net change in places on the right |
-| Lines vanish below 15th, and Ireland, Israel, Canada and Hong Kong get loose labels | All 17 economies that made the top 15 in any year are followed to their real rank, down to Ireland's 23rd in 2022, with a dashed line at the top-15 cut-off |
-| Headline that names no finding | Headline states the finding, and the subtitle doubles as the colour key |
+| Use colour purposefully | Blue for the four Asian climbers, orange for the seven European economies that slipped, grey for everyone else |
+| Use intuitive orientations | Better ranks sit on the right, so a climb moves right and a fall moves left |
+| Reduce unnecessary eye movement | No legend: each name sits beside its own line, and "up 6" or "down 2" beside the other end |
+| Add colour to text | The title's coloured words are the key, and each name takes its line's colour |
+| Declutter | One pale band for the top 15, light rank guides, no y axis |
+| Give everything space to breathe | One row per economy, sorted by its 2026 rank |
+
+The trade-off is that the years in between are left out, so South Korea's dip to 10th in 2023 and Hong Kong's fall to 18th in 2024 don't show. The subtitle says so, and the full year-by-year ranks are in the table below.
 
 ---
 
@@ -24,8 +29,8 @@ From the [ggplot2 extensions gallery](https://exts.ggplot2.tidyverse.org/gallery
 
 | Package | What it does here |
 |---|---|
-| [`ggbump`](https://cran.r-project.org/package=ggbump) | Smooth sigmoid lines between each year's ranks (`geom_bump()`) |
-| [`ggtext`](https://cran.r-project.org/package=ggtext) | Coloured words in the title and subtitle, wrapped text boxes, and the coloured change after each name (`element_textbox_simple()`, `geom_richtext()`) |
+| [`ggforce`](https://cran.r-project.org/package=ggforce) | `geom_link2()` draws each line so that it fades in from 2020 to 2026, which shows the direction without arrowheads |
+| [`ggtext`](https://cran.r-project.org/package=ggtext) | Coloured words in the title, and wrapped title, subtitle and caption boxes (`element_textbox_simple()`) |
 
 ---
 
@@ -44,13 +49,13 @@ Innovation Rankings/
 
 ## Requirements
 
-- R ≥ 4.1 (uses the native pipe `|>` and the `\(x)` lambda syntax)
+- R ≥ 4.1 (uses the native pipe `|>`)
 - ggplot2 ≥ 3.4.0 (for the `linewidth` argument)
 
 Install the packages:
 
 ```r
-install.packages(c("tidyverse", "ggbump", "ggtext", "ragg", "systemfonts"))
+install.packages(c("tidyverse", "ggforce", "ggtext", "ragg", "systemfonts"))
 ```
 
 **Optional font:** the script uses [Inter](https://rsms.me/inter/) when it is installed, and falls back to the system `sans` font otherwise. Restart R after installing a font.
@@ -66,14 +71,15 @@ dir.create("Plots", showWarnings = FALSE)
 source("Code/innovation_rankings.R")
 ```
 
-The script writes **`Plots/innovation_rankings.png`**: 3200 × 2400 px (4:3), rendered with `ragg`. The chart is taller than 16:9 so that 23 ranks stay readable.
+The script writes **`Plots/innovation_rankings.png`**: 3200 × 2400 px (4:3), rendered with `ragg`.
 
 ### Configuration
 
 | Setting | Where | Effect |
 |---|---|---|
-| `ranks` | Data | One row per economy, one column per GII edition. Add a row to add an economy |
-| `blue`, `orange`, `held` | Look | Colours for rose, fell and held |
+| `d` | Data | Rank in 2020 and 2026 for each economy. Add a row to add an economy |
+| `asia_climbers`, `europe_fell` | Data | Which economies take the blue and orange story colours |
+| `blue`, `orange`, `grey` | Look | Story colours and the context colour |
 | `title`, `subtitle`, `caption` | Look | Headline and caption text, written as `ggtext` markdown |
 | `ggsave()` | End of script | Output size, resolution and file name |
 
@@ -81,7 +87,7 @@ The script writes **`Plots/innovation_rankings.png`**: 3200 × 2400 px (4:3), re
 
 ## Source
 
-Overall Global Innovation Index ranks as published in each edition by WIPO. Each year was checked against that year's WIPO press release, and the 2026 release's prior-year column was checked against the 2025 ranks.
+Overall Global Innovation Index ranks as published in each edition by WIPO. The chart uses 2020 and 2026; the years in between are listed for reference. Each year was checked against that year's WIPO press release, and the 2026 release's prior-year column was checked against the 2025 ranks.
 
 - 2020: [WIPO press release, GII 2020](https://www.wipo.int/pressroom/en/articles/2020/article_0017.html)
 - 2021: [WIPO press release, GII 2021](https://www.wipo.int/pressroom/en/articles/2021/article_0008.html)
